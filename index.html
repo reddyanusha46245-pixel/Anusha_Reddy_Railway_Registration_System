@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Anusha Railway Reservation Information System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">🚆 Anusha<span><span>RailwayInfo</span></span></a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <nav>
+        <a class="active" href="index.html">Home</a>
+        <a href="trains.html">Search Trains</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="pnr.html">PNR Status</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="cancellation.html">Cancellation</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-login" href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+
+          <h1> Anusha Railway Reservation <span>Information System</span></h1>
+          <p class="hero-text">Search trains, check schedules, reserve tickets and track PNR information through one
+            simple interface.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="trains.html">Search Trains</a>
+            <a class="btn outline" href="reservation.html">Book Ticket</a>
+          </div>
+        </div>
+        <div class="train-card">
+          <div class="train-icon">🚆</div>
+          <h3>Travel Made Simple</h3>
+          <p>Fast. Simple. Organized.</p>
+          <div class="mini-stats"><span><b>24/7</b> Search</span><span><b>100+</b> Routes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-box container">
+      <div class="section-title left">
+        <p class="eyebrow">Quick Search</p>
+        <h2>Find Your Train</h2>
+      </div>
+      <form class="form-grid" data-search-form>
+        <label>From<input name="from" placeholder="e.g. Hyderabad" required></label>
+        <label>To<input name="to" placeholder="e.g. Vijayawada" required></label>
+        <label>Journey Date<input type="date" name="date" required></label>
+        <label>Class<select name="class">
+            <option>All Classes</option>
+            <option>Sleeper</option>
+            <option>AC 3 Tier</option>
+            <option>AC 2 Tier</option>
+            <option>AC First Class</option>
+          </select></label>
+        <button class="btn primary" type="submit">🔎 Search</button>
+      </form>
+    </section>
+
+    <section class="container section">
+      <div class="section-title">
+        <p class="eyebrow">Services</p>
+        <h2>Everything You Need</h2>
+        <p>Useful modules for a complete railway reservation project.</p>
+      </div>
+      <div class="cards">
+        <a class="service-card" href="trains.html"><span>🔎</span>
+          <h3>Train Search</h3>
+          <p>Find trains between two stations.</p>
+        </a>
+        <a class="service-card" href="reservation.html"><span>🎫</span>
+          <h3>Reservation</h3>
+          <p>Enter passenger details and reserve a seat.</p>
+        </a>
+        <a class="service-card" href="pnr.html"><span>📋</span>
+          <h3>PNR Status</h3>
+          <p>Check booking and passenger status.</p>
+        </a>
+        <a class="service-card" href="schedule.html"><span>🕐</span>
+          <h3>Train Schedule</h3>
+          <p>View arrival and departure timings.</p>
+        </a>
+        <a class="service-card" href="cancellation.html"><span>↩️</span>
+          <h3>Cancellation</h3>
+          <p>Submit a ticket cancellation request.</p>
+        </a>
+        <a class="service-card" href="contact.html"><span>📞</span>
+          <h3>Support</h3>
+          <p>Contact the project support team.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="info-strip">
+      <div class="container stats">
+        <div><strong>100+</strong><span>Sample Trains</span></div>
+        <div><strong>250+</strong><span>Stations</span></div>
+        <div><strong>24/7</strong><span>Information Access</span></div>
+        <div><strong>100%</strong><span>Responsive UI</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>🚆 RailwayInfo</h3>
+        <p>Anusha Railway Reservation Information System</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4><a href="trains.html">Trains</a><a href="reservation.html">Reservation</a><a
+          href="pnr.html">PNR Status</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <p>HTML • CSS • JavaScript</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Anusha Railway Reservation Information System</div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

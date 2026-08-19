@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Trains - Railway Reservation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .search-page {
+            padding: 40px 20px;
+        }
+
+        .search-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-title h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .search-title p {
+            color: #666;
+        }
+
+        .search-box {
+            max-width: 1000px;
+            margin: auto;
+            background: rgb(245, 245, 247);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .search-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .search-form input,
+        .search-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .search-btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .results {
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .results-title {
+            margin-bottom: 20px;
+        }
+
+        .train-card {
+            display: flex;
+            gap: 20px;
+            background: rgb(235, 236, 239);
+            padding: 18px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+            align-items: center;
+        }
+
+        .train-image {
+            width: 190px;
+            height: 115px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .train-details {
+            flex: 1;
+        }
+
+        .train-details h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .route {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .train-info {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .available {
+            font-weight: bold;
+        }
+
+        .no-results {
+            background: rgb(40, 47, 147);
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .train-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .train-image {
+                width: 100%;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="logo" href="index.html">
+                🚆 Railway Reservation
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="search.html">Search Trains</a>
+                <a href="reservation.html">Reservation</a>
+                <a href="pnr status.html">PNR Status</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="cancellation.html">Cancellation</a>
+                <a href="contact.html">Contact</a>
+                <a class="nav-login" href="login.html">Login</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="search-page">
+
+        <div class="search-title">
+            <h1>Search Trains</h1>
+            <p>Enter your journey details to find available trains</p>
+        </div>
+
+
+        <!-- SEARCH BOX -->
+
+        <div class="search-box">
+
+            <form id="trainSearchForm" class="search-form">
+
+                <div>
+                    <label for="from">From</label>
+                    <input type="text" id="from" placeholder="e.g. Hyderabad">
+                </div>
+
+                <div>
+                    <label for="to">To</label>
+                    <input type="text" id="to" placeholder="e.g. Chennai">
+                </div>
+
+                <div>
+                    <label for="date">Date</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div>
+                    <label for="class">Class</label>
+
+                    <select id="class">
+                        <option value="all">All Classes</option>
+                        <option value="sleeper">Sleeper</option>
+                        <option value="3a">AC 3 Tier</option>
+                        <option value="2a">AC 2 Tier</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="search-btn">
+                    🔍 Search
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- TRAIN RESULTS -->
+
+        <section class="results">
+
+            <h2 class="results-title">
+                Available Trains
+            </h2>
+
+            <div id="trainResults"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <div class="copyright">
+            © 2026 Anusha Railway Reservation Information System
+        </div>
+    </footer>
+
+
+    <script>
+
+        const trains = [
+
+            {
+                number: "12760",
+                name: "Charminar Express",
+                from: "Hyderabad",
+                to: "Chennai",
+                departure: "18:00",
+                arrival: "08:10",
+                fare: "₹450",
+                image: "css/Express train.jpeg"
+            },
+
+            {
+                number: "12727",
+                name: "Godavari Express",
+                from: "Visakhapatnam",
+                to: "Hyderabad",
+                departure: "17:20",
+                arrival: "06:15",
+                fare: "₹520",
+                image: "css/train.png"
+            },
+
+            {
+                number: "12739",
+                name: "Garib Rath",
+                from: "Secunderabad",
+                to: "Visakhapatnam",
+                departure: "20:30",
+                arrival: "07:30",
+                fare: "₹390",
+                image: "css/Garibrath.jpeg"
+            },
+
+            {
+                number: "12705",
+                name: "Intercity Express",
+                from: "Guntur",
+                to: "Secunderabad",
+                departure: "06:00",
+                arrival: "12:15",
+                fare: "₹360",
+                image: "css/Inter city.jpeg"
+            }
+
+        ];
+
+
+        const form = document.getElementById("trainSearchForm");
+        const results = document.getElementById("trainResults");
+
+
+        function displayTrains(trainList) {
+
+            if (trainList.length === 0) {
+
+                results.innerHTML = `
+            <div class="no-results">
+                <h3>No trains found</h3>
+                <p>Please check your From and To stations.</p>
+            </div>
+        `;
+
+                return;
+            }
+
+
+            results.innerHTML = trainList.map(train => {
+
+                return `
+
+            <article class="train-card">
+
+                <img
+                    class="train-image"
+                    src="${train.image}"
+                    alt="${train.name}">
+
+                <div class="train-details">
+
+                    <h2>
+                        ${train.number} — ${train.name}
+                    </h2>
+
+                    <div class="route">
+                        ${train.from} → ${train.to}
+                    </div>
+
+                    <div class="train-info">
+
+                        <div>
+                            🚆 Departure:
+                            <strong>${train.departure}</strong>
+                        </div>
+
+                        <div>
+                            🕐 Arrival:
+                            <strong>${train.arrival}</strong>
+                        </div>
+
+                        <div>
+                            <span class="available">
+                                🟢 Available
+                            </span>
+                            &nbsp; • &nbsp;
+                            Fare from <strong>${train.fare}</strong>
+                        </div>
+
+                    </div>
+
+            </article>
+            `;
+
+            }).join("");
+
+        }
+
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const from = document
+                .getElementById("from")
+                .value
+                .trim()
+                .toLowerCase();
+
+            const to = document
+                .getElementById("to")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            const filteredTrains = trains.filter(train => {
+
+                const fromMatch =
+                    from === "" ||
+                    train.from.toLowerCase().includes(from);
+
+                const toMatch =
+                    to === "" ||
+                    train.to.toLowerCase().includes(to);
+
+                return fromMatch && toMatch;
+
+            });
+
+
+            displayTrains(filteredTrains);
+
+        });
+
+
+        /* Show all trains when page opens */
+
+        displayTrains(trains);
+
+    </script>
+
+</body>
+
+</html>

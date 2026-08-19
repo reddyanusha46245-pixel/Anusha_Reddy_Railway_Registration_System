@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Railway Reservation - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            /* Railway staff photo as background */
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.30),
+                    rgba(0, 0, 0, 0.30)),
+                url("css/anusha.jpeg");
+            background-size: 60% auto;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #e7ebee;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 380px;
+            padding: 35px;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.35);
+
+            text-align: center;
+            transform: translateX(-300px)
+        }
+
+        .logo {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .login-container h1 {
+            color: #2062ad;
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .login-container p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+
+        .input-box {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #ccc;
+            border-radius: 8px;
+
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-box input:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 5px rgba(23, 105, 170, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+
+            background: #2d8cdb;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            background: #0d4f83;
+        }
+
+        .links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #1769aa;
+            font-size: 14px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .register {
+            margin-top: 22px;
+            color: #555;
+        }
+
+        .register a {
+            color: #1769aa;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+
+            .login-container {
+                width: 90%;
+                padding: 28px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">🚆</div>
+
+        <h1>Railway Reservation</h1>
+
+        <p>Login to your account</p>
+
+
+        <form id="loginForm">
+
+            <div class="input-box">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+            </div>
+
+
+            <button type="submit" class="login-btn">
+
+                Login
+
+            </button>
+
+        </form>
+
+
+        <div class="links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="#">
+                Forgot Password?
+            </a>
+
+        </div>
+
+
+        <div class="register">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("email").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                if (email && password) {
+
+                    alert("Login successful!");
+
+                    window.location.href =
+                        "index.html";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

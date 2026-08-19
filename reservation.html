@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Reservation | Anusha RailwayInfo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap"><a class="logo" href="index.html">🚆 Anusha<span>
+                    <span>RailwayInfo</span></span></a><button class="menu-btn">☰</button>
+            <nav><a href="index.html">Home</a><a href="trains.html">Search Trains</a><a class="active"
+                    href="reservation.html">Reservation</a><a href="pnr.html">PNR Status</a><a
+                    href="schedule.html">Schedule</a><a href="cancellation.html">Cancellation</a><a
+                    href="contact.html">Contact</a><a class="nav-login" href="login.html">Login</a></nav>
+        </div>
+    </header>
+    <main class="page">
+        <div class="container narrow">
+            <div class="page-heading">
+                <p class="eyebrow">Ticket Booking</p>
+                <h1>Reserve Your Ticket</h1>
+                <p>Fill in the details below. This frontend demo generates a sample booking confirmation.</p>
+            </div>
+            <form class="panel booking-form" data-reservation-form>
+                <h2>Journey Details</h2>
+                <div class="form-grid two"><label>From<input name="from" required
+                            placeholder="Hyderabad"></label><label>To<input name="to" required
+                            placeholder="Vijayawada"></label><label>Journey Date<input type="date" name="date"
+                            required></label><label>Train Number<input name="train" required
+                            placeholder="12760"></label><label>Class<select name="class">
+                            <option>Sleeper</option>
+                            <option>AC 3 Tier</option>
+                            <option>AC 2 Tier</option>
+                            <option>AC First Class</option>
+                        </select></label><label>Quota<select>
+                            <option>General</option>
+                            <option>Ladies</option>
+                            <option>Senior Citizen</option>
+                        </select></label></div>
+                <hr>
+                <h2>Passenger Details</h2>
+                <div class="form-grid two"><label>Full Name<input name="passenger" required></label><label>Age<input
+                            name="age" type="number" min="1" max="120" required></label><label>Gender<select
+                            name="gender">
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select></label><label>Mobile Number<input name="mobile" pattern="[0-9]{10}"
+                            placeholder="10 digit mobile" required></label></div>
+                <button class="btn primary full" type="submit">🎫 Confirm Reservation</button>
+                <div id="bookingMessage"></div>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="copyright">© 2026 Anusha Railway Reservation Information System</div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

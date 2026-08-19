@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>PNR Status | RailwayInfo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap"><a class="logo" href="index.html">🚆 Anusha<span>
+                    <span>RailwayInfo</span></span></a><button class="menu-btn">☰</button>
+            <nav><a href="index.html">Home</a><a href="trains.html">Search Trains</a><a
+                    href="reservation.html">Reservation</a><a class="active" href="pnr.html">PNR Status</a><a
+                    href="schedule.html">Schedule</a><a href="cancellation.html">Cancellation</a><a
+                    href="contact.html">Contact</a><a class="nav-login" href="login.html">Login</a></nav>
+        </div>
+    </header>
+    <main class="page">
+        <div class="container narrow">
+            <div class="page-heading">
+                <p class="eyebrow">Booking Information</p>
+                <h1>Check PNR Status</h1>
+                <p>Use the 10-digit sample PNR shown in the project demo.</p>
+            </div>
+            <form class="panel pnr-form" data-pnr-form><label>Enter PNR Number<input name="pnr" maxlength="10"
+                        pattern="[0-9]{10}" placeholder="e.g. 2457813690" required></label><button class="btn primary"
+                    type="submit">Check Status</button>
+                <p class="hint">Demo PNR: <b>2457813690</b></p>
+            </form>
+            <div id="pnrResult"></div>
+        </div>
+    </main>
+    <footer>
+        <div class="copyright">© 2026 Anusha Railway Reservation Information System</div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

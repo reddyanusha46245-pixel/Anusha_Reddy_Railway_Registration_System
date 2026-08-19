@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Cancellation | Anusha RailwayInfo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap"><a class="logo" href="index.html">🚆
+                Anusha<span> <span>RailwayInfo</span></span></a><button class="menu-btn">☰</button>
+            <nav><a href="index.html">Home</a><a href="trains.html">Search Trains</a><a
+                    href="reservation.html">Reservation</a><a href="pnr.html">PNR Status</a><a
+                    href="schedule.html">Schedule</a><a class="active" href="cancellation.html">Cancellation</a><a
+                    href="contact.html">Contact</a><a class="nav-login" href="login.html">Login</a></nav>
+        </div>
+    </header>
+    <main class="page">
+        <div class="container narrow">
+            <div class="page-heading">
+                <p class="eyebrow">Manage Booking</p>
+                <h1>Ticket Cancellation</h1>
+                <p>Submit your PNR and registered mobile number to simulate cancellation.</p>
+            </div>
+            <form class="panel" data-cancel-form><label>PNR Number<input name="pnr" maxlength="10" pattern="[0-9]{10}"
+                        required></label><label>Registered Mobile<input name="mobile" pattern="[0-9]{10}"
+                        required></label><label>Reason<select name="reason">
+                        <option>Change of travel plan</option>
+                        <option>Wrong booking</option>
+                        <option>Other</option>
+                    </select></label><button class="btn danger full" type="submit">Cancel Ticket</button>
+                <div id="cancelMessage"></div>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="copyright">© 2026 Anusha Railway Reservation Information System</div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
